@@ -12,48 +12,64 @@ public class GameController : MonoBehaviour
         GameWon,
         GameLost
     };
+    
     private GameView gameView;
     private GameStates gameState;
     private int maxCollectiblesCount;
+    private GameObject[] inventory;
 
     private void Start()
     {
         gameView = GetComponentInChildren<GameView>();
         gameState = GameStates.GamePlaying;
-        maxCollectiblesCount = GameObject.FindGameObjectsWithTag("Pick Up").Length;
+        
+        // find the NUMBER of objects with "PICK UP" tag
+        maxCollectiblesCount = GameObject.FindGameObjectsWithTag("Collectable").Length;
+        
+        // RESIZE your array to match maxCollectiblesCount
+        Array.Resize(ref inventory, maxCollectiblesCount);
     }
     
     private void OnGameWon()
     {
         gameState = GameStates.GameWon;
+        
         // Set the text value of our result text
         gameView.resultText.text = "You Win!";
+        
         //Hide count and timer text
         gameView.countText.gameObject.SetActive(false);
         gameView.timerText.gameObject.SetActive(false);
+        
         //Play win sfx
         AudioManager.Instance.PlayWinSFX();
+        
         //Enable main menu button
         gameView.mainMenuButton.SetActive(true);
+        
     }
 
     private void OnGameLost()
     {
         gameState = GameStates.GameLost;
-        // Set the text value of our result text
+        
+        // SET the text value of our result text
         gameView.resultText.text = "You Lose.";
-        //Hide count and timer text
+        
+        // HIDE count and timer text
         gameView.countText.gameObject.SetActive(false);
         gameView.timerText.gameObject.SetActive(false);
-        //Play lose sfx
+        
+        // play "Lose" SFX
         AudioManager.Instance.PlayLoseSFX();
-        //Enable main menu button
+        
+        // enable main menu button
         gameView.mainMenuButton.SetActive(true);
     }
 
     public void StateUpdate(GameStates newState)
     {
-        //Exit condition- if the game is not in play, we cannot advance to win or lose
+        // EXIT CONDITION - if the game is not in play, we cannot advance to win or lose
         if (gameState != GameStates.GamePlaying)
         {
             return;
@@ -74,18 +90,20 @@ public class GameController : MonoBehaviour
         }
     }
 
-    public void OnPickUpCollectible(int playerCollectibleCount)
+    /* public void OnPickUpCollectible(int playerCollectibleCount)
     {
-        //Play collect sound
+        // PLAY "collect" SFX
         AudioManager.Instance.PlayCollectSFX();
-        //Set ui text counter
-        gameView.SetCountText(playerCollectibleCount);
+
+        // set the UI text counter
+        // gameView.SetCountText(playerCollectibleCount);
+
         // Check if our 'count' is equal to or exceeded our maxCollectibles count
-        if (playerCollectibleCount >= maxCollectiblesCount) 
+        if (playerCollectibleCount >= maxCollectiblesCount)
         {
             StateUpdate(GameStates.GameWon);
         }
-    }
+    } */
 
     public void UpdateGameTimer(int timerCount)
     {
