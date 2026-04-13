@@ -66,21 +66,20 @@ public class PlayerController : MonoBehaviour
 		}
 	}
 
-	/* private void InventoryStatusUpdate()
+	private void InventoryStatusUpdate()
 	{
 		// string currentItemsInInventory = "";
 		foreach (GameObject item in inventory)
 		{
-			Console.WriteLine(item.GetComponent<Item>().itemName);
+			print(item.GetComponent<Item>().itemName);
 		}
-	} */
+	}
 
 	private void CollectItem(GameObject item)
 	{
 		inventory.Add(item);
 		// UPDATE to see which objects are in the list
-		// InventoryStatusUpdate();
-		Console.WriteLine(item);
+		InventoryStatusUpdate();
 		
 	}
 }
